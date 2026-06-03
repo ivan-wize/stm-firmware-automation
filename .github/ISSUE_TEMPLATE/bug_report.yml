@@ -1,0 +1,155 @@
+name: Bug report
+description: Report a defect in fwtest (the device-agnostic serial/JSON contract-testing framework).
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report!
+
+        Before submitting, please:
+        - Search [existing issues](https://github.com/ivan-wize/stm-firmware-test-automation/issues) to avoid duplicates.
+        - Make sure you are on a recent version of fwtest.
+
+        The more detail you give (exact command, device, logs), the faster this can be fixed.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug. What went wrong?
+      placeholder: |
+        Running a dynamic test against the sprout device raised an unexpected error
+        instead of reporting a normal pass/fail result.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro-steps
+    attributes:
+      label: Steps to reproduce
+      description: >
+        List the exact steps, including the device and the command you ran.
+        Please paste the full command line (rendered as a code block).
+      placeholder: |
+        1. Clone the repo (or `pip install -e ".[dev]"`).
+        2. Run:
+
+           ```console
+           python3 -m fwtest run --device sprout --dynamic
+           ```
+
+        3. Observe the failure described above.
+      value: |
+        1.
+        2.
+
+        ```console
+        python3 -m fwtest run --device sprout --dynamic
+        ```
+
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+      placeholder: The run should complete and print a pass/fail summary with a non-error exit code.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened? Include any error message or unexpected output.
+      placeholder: 'The command exited with a traceback, or a wire-protocol response of {"ok": false, "error": "..."}.'
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      description: Which device (registered in `fwtest/devices/__init__.py`) does this affect?
+      options:
+        - sprout
+        - voltcat
+        - A custom / unlisted device
+        - Not device-specific
+      default: 0
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: Your OS and version.
+      placeholder: "e.g. Ubuntu 22.04, macOS 14.5, Windows 11"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: python-version
+    attributes:
+      label: Python version
+      description: fwtest supports Python 3.9+ (CI runs 3.9, 3.11, and 3.12).
+      options:
+        - "3.9"
+        - "3.10"
+        - "3.11"
+        - "3.12"
+        - "Other (please note in the environment field below)"
+    validations:
+      required: true
+
+  - type: input
+    id: fwtest-version
+    attributes:
+      label: fwtest version
+      description: >
+        Output of `fwtest --version` (or `python3 -m fwtest --version`). If running
+        from a checkout, include the commit SHA instead.
+      placeholder: "e.g. 0.1.0, or commit a1b2c3d"
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Additional environment details
+      description: >
+        Anything else about your setup that might matter (installed extras,
+        virtualenv, how the package was installed, serial transport details, etc.).
+      placeholder: |
+        - Installed with: pip install -e ".[dev]"
+        - Running in a fresh virtualenv
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: >
+        Paste any relevant log output, tracebacks, or the JSON request/response lines
+        from the wire protocol. This will be automatically formatted as code, so no
+        backticks are needed.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have searched the existing issues and this is not a duplicate.
+          required: true
+        - label: I have included the exact command and device used to reproduce the bug.
+          required: true

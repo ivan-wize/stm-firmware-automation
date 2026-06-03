@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fwtest"
+version = "0.1.0"
+description = "A device-agnostic serial/JSON contract-testing framework for embedded firmware"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Ivan Wize", email = "ivan.wize@gmail.com" }]
+keywords = ["firmware", "testing", "embedded", "serial", "contract-testing", "junit", "hil"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Testing",
+  "Topic :: System :: Hardware",
+  "Intended Audience :: Developers",
+]
+dependencies = []  # core framework + simulators are pure standard library
+
+[project.optional-dependencies]
+serial = ["pyserial>=3.5"]   # only needed to drive a real device
+test = ["pytest>=7.0", "pytest-cov>=4.0", "hypothesis>=6.0", "pyserial>=3.5"]
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "hypothesis>=6.0", "pyserial>=3.5", "ruff>=0.5", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://github.com/ivan-wize/stm-firmware-test-automation"
+Repository = "https://github.com/ivan-wize/stm-firmware-test-automation"
+Issues = "https://github.com/ivan-wize/stm-firmware-test-automation/issues"
+Changelog = "https://github.com/ivan-wize/stm-firmware-test-automation/blob/main/CHANGELOG.md"
+
+[project.scripts]
+fwtest = "fwtest.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fwtest*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["fwtest"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
+exclude_also = [
+  "if __name__ == .__main__.:",
+  "raise NotImplementedError",
+  "pragma: no cover",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["fwtest", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]
+
+[tool.mypy]
+python_version = "3.9"
+files = ["fwtest"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true

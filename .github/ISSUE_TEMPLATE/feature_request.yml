@@ -1,0 +1,85 @@
+name: Feature request
+description: Propose a new capability or improvement for fwtest.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **fwtest** - a device-agnostic serial/JSON contract-testing framework for embedded firmware.
+
+        Please describe the problem you're trying to solve before the solution you have in mind. Concrete examples (a wire-protocol request/response, an assertion-DSL line, or a CLI invocation) make proposals much easier to evaluate.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What are you trying to do, and why is it hard or impossible today? Describe the use case, not the solution.
+      placeholder: |
+        I'm adding a new device whose sensors stream readings, but the wire protocol only models one request + one response per line, so I can't express...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What should fwtest do? Be concrete - show the desired behaviour where you can.
+      placeholder: |
+        Add a new verb to the wire protocol, e.g.:
+          {"op":"watch","target":"sensor.air_temp"}
+        or a new assertion-DSL form:
+          sensor.air_temp within 5% of 25.0
+        Sketch the user-facing surface (CLI flags, testplan JSON, DeviceSpec fields) it would touch.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of fwtest does this primarily affect?
+      options:
+        - Core framework (schema, device, transport, protocol, assertions, testplan, runner)
+        - A device (fwtest/devices/* and its testplan)
+        - CLI (fwtest run, python3 -m fwtest)
+        - Reporting (report.py / testrail.py)
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches you weighed, and why they fall short. Include workarounds you currently use, if any.
+      placeholder: |
+        I tried modelling this with separate inject/get calls in setup, but that doesn't capture the timing because...
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: |
+        Anything else that helps - affected device(s), example testplan JSON, error output, or links.
+        Useful environment details: fwtest version/commit, Python version (3.9+), and OS.
+      placeholder: |
+        Device: sprout
+        Python: 3.11 on Ubuntu 22.04
+        Repro: python3 -m fwtest run --device sprout --dynamic
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: I searched existing issues and this feature has not already been requested.
+          required: true
+        - label: This describes a single, self-contained feature (I'll open separate issues for unrelated ideas).
+          required: true
+        - label: I'm willing to help test or implement this change (optional).
+          required: false

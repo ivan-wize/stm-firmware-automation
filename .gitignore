@@ -1,0 +1,25 @@
+# Byte-compiled / packaging
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# Virtual envs
+venv/
+.venv/
+
+# Test / report artifacts
+reports/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Tooling caches
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# macOS
+.DS_Store

@@ -1,0 +1,5 @@
+# The core framework and bundled simulator use only the Python standard library.
+# These extras are for development and for talking to real hardware.
+pytest>=7.0
+pytest-cov>=4.0
+pyserial>=3.5   # only required when driving a physical device via --serial

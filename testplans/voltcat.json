@@ -1,0 +1,65 @@
+{
+  "name": "Voltcat behaviour suite",
+  "tests": [
+    {
+      "name": "boot: instrument identity is reported",
+      "checks": [
+        "info matches schema",
+        "info.model == \"Voltcat VC-200\"",
+        "info.uptime_s >= 0"
+      ]
+    },
+    {
+      "name": "calibration: uncalibrated unit reports a null last-cal date",
+      "description": "Exercises a nullable schema field on a real device object.",
+      "checks": [
+        "calibration matches schema",
+        "calibration.valid == false",
+        "calibration.cal_count == 0"
+      ]
+    },
+    {
+      "name": "channel: enabling out1 sources its programmed voltage in CV mode",
+      "setup": ["set channel.out1.set_mv 5000", "set channel.out1.enabled true"],
+      "checks": [
+        "channel.out1 matches schema",
+        "channel.out1.enabled == true",
+        "channel.out1.mode == \"cv\"",
+        "channel.out1.out_mv within 1% of 5000"
+      ],
+      "teardown": ["set channel.out1.enabled false"]
+    },
+    {
+      "name": "protection: over-temperature trips and shuts every channel down",
+      "setup": ["set channel.out1.enabled true", "inject meter.temp 85"],
+      "checks": [
+        "protection.otp matches schema",
+        "protection.otp.tripped == true",
+        "protection.otp.code == \"T01\"",
+        "channel.out1.enabled == false"
+      ],
+      "teardown": ["clear meter.temp", "clear_faults"]
+    },
+    {
+      "name": "protection: over-current trips when a channel is driven past its limit",
+      "setup": ["set channel.out1.set_ma 5000", "set channel.out1.enabled true"],
+      "checks": [
+        "protection.ocp matches schema",
+        "protection.ocp.tripped == true",
+        "protection.ocp.code == \"C01\"",
+        "channel.out1.enabled == false"
+      ],
+      "teardown": ["set channel.out1.set_ma 1000", "set channel.out1.enabled false", "clear_faults"]
+    },
+    {
+      "name": "meter: vbus reads back an injected value",
+      "setup": ["inject meter.vbus 12.0"],
+      "checks": [
+        "meter.vbus matches schema",
+        "meter.vbus.value == 12.0",
+        "meter.vbus.unit == \"V\""
+      ],
+      "teardown": ["clear meter.vbus"]
+    }
+  ]
+}

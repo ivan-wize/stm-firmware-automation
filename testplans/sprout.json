@@ -1,0 +1,79 @@
+{
+  "name": "Sprout behaviour suite",
+  "tests": [
+    {
+      "name": "boot: system identity is reported",
+      "description": "After connecting, the system object honours its contract.",
+      "checks": [
+        "system matches schema",
+        "system.firmware exists",
+        "system.free_heap > 0"
+      ]
+    },
+    {
+      "name": "sensor: air temperature reads back an injected value",
+      "setup": ["inject sensor.air_temp 23.5"],
+      "checks": [
+        "sensor.air_temp matches schema",
+        "sensor.air_temp.value == 23.5",
+        "sensor.air_temp.unit == \"C\"",
+        "sensor.air_temp.ok == true"
+      ],
+      "teardown": ["clear sensor.air_temp"]
+    },
+    {
+      "name": "actuator: fan enables to a running state at full level",
+      "setup": ["set actuator.fan.state running"],
+      "checks": [
+        "actuator.fan.state == \"running\"",
+        "actuator.fan.enabled == true",
+        "actuator.fan.level within 5% of 100"
+      ],
+      "teardown": ["set actuator.fan.state idle"]
+    },
+    {
+      "name": "actuator: heater disables on command",
+      "setup": ["set actuator.heater.state idle"],
+      "checks": [
+        "actuator.heater.state == \"idle\"",
+        "actuator.heater.enabled == false"
+      ]
+    },
+    {
+      "name": "fault: over-temperature latches and trips the heater",
+      "setup": ["set actuator.heater.state running", "inject sensor.air_temp 52"],
+      "checks": [
+        "fault.over_temp matches schema",
+        "fault.over_temp.active == true",
+        "fault.over_temp.code == \"E03\"",
+        "actuator.heater.enabled == false",
+        "climate.state == \"fault\""
+      ],
+      "teardown": ["clear sensor.air_temp", "clear_faults"]
+    },
+    {
+      "name": "fault: reservoir empty stops the pump",
+      "setup": ["set actuator.pump.state running", "inject sensor.reservoir_level 0"],
+      "checks": [
+        "fault.reservoir_empty.active == true",
+        "actuator.pump.enabled == false"
+      ],
+      "teardown": ["clear sensor.reservoir_level", "clear_faults"]
+    },
+    {
+      "name": "fault: grow-light with no measured lux faults and shuts off",
+      "setup": ["set actuator.grow_light.state running", "inject sensor.light_lux 0"],
+      "checks": [
+        "fault.light_fault.active == true",
+        "actuator.grow_light.enabled == false"
+      ],
+      "teardown": ["clear sensor.light_lux", "clear_faults"]
+    },
+    {
+      "name": "fault: a stale sensor raises sensor_timeout",
+      "setup": ["set sensor.co2_ppm.ok false"],
+      "checks": ["fault.sensor_timeout.active == true"],
+      "teardown": ["clear sensor.co2_ppm", "clear_faults"]
+    }
+  ]
+}

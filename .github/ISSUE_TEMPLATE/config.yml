@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Discussions
+    url: https://github.com/ivan-wize/stm-firmware-test-automation/discussions
+    about: Ask questions, share testplans, or discuss device specs and contract testing with the community. Please use Discussions instead of opening an issue for general questions.
+  - name: Documentation (README)
+    url: https://github.com/ivan-wize/stm-firmware-test-automation#readme
+    about: Read the README for setup, the wire protocol, the assertion DSL, and how to add a new device before filing an issue.
